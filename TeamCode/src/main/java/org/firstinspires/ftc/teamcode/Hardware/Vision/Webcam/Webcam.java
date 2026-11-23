@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Vision.Webcam;
+package org.firstinspires.ftc.teamcode.Hardware.Vision.Webcam;
 
 import android.util.Size;
 

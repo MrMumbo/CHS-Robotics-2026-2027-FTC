@@ -15,6 +15,8 @@ public class Drive extends OpMode {
     boolean alliance = false;
     // false = red
     // true = blue
+
+    boolean defend = false;
     boolean llEnabled = false;
     public int primeTagID = 0;
     public float MAXVEL = 1080;
@@ -92,6 +94,12 @@ public class Drive extends OpMode {
 
         hw.shootOnKey(controller.shootKey, MAXVEL);
         hw.intakeOnKey(controller.intakeKey);
+
+        if (controller.defendKeySwitch)
+        {
+            defend = !defend;
+        }
+        hw.defendOnKey(defend);
 
         hw.liftBalls(controller.flipperKey);
 
