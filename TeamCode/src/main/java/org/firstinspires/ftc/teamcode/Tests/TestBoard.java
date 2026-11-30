@@ -10,7 +10,8 @@ public class TestBoard extends OpMode {
     TestBoardHw hw = new TestBoardHw();
 
 
-    public void init() {
+    public void init() {hw.limeLight.resetHiveHeights();
+        hw.limeLight.resetPrimeID();
         hw.declareHardware(hardwareMap);
         hw.limeLight.startCamera();
     }
