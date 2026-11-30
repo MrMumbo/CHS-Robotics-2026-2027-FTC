@@ -14,6 +14,8 @@ public class ButtonMapping {
 
     public float intakeKey;
 
+    public boolean defendKeySwitch;
+
     public int flipperKey;
 
     public boolean toggleLLAuto;
@@ -37,6 +39,8 @@ public class ButtonMapping {
 
             intakeKey = controller.left_bumper ? 1.0f : 0.0f;
 
+            defendKeySwitch = controller.bWasPressed();
+
             flipperKey = controller.left_stick_button ? 0 : 1;
 
             switchAlliance = controller.xWasPressed();
@@ -56,6 +60,8 @@ public class ButtonMapping {
             shootKey = controller.right_trigger;
 
             intakeKey = controller.left_trigger;
+
+            defendKeySwitch = controller.bWasPressed();
 
             flipperKey = controller.right_bumper ? 0 : 1;
 

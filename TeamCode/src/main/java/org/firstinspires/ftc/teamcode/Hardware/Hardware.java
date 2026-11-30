@@ -5,9 +5,6 @@ import static com.qualcomm.robotcore.hardware.DcMotor.RunMode.RUN_USING_ENCODER;
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
 import static com.qualcomm.robotcore.hardware.DcMotorSimple.Direction.REVERSE;
 
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
-
-import com.google.gson.internal.bind.MapTypeAdapterFactory;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -15,12 +12,10 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.Teleop.Drive;
-import org.firstinspires.ftc.teamcode.Vision.LimeLight;
+import org.firstinspires.ftc.teamcode.Hardware.Vision.LimeLight;
 
 public class Hardware extends LimeLight {
 
@@ -32,6 +27,7 @@ public class Hardware extends LimeLight {
     public DcMotorEx intake;
     public DcMotorEx flyWheel;
     public Servo indexer;
+    public Servo defender;
     public LimeLight limeLight = new LimeLight();
     public IMU imu;
 
@@ -43,6 +39,7 @@ public class Hardware extends LimeLight {
         backRight = hwMap.get(DcMotor.class, "backRight");
         backLeft = hwMap.get(DcMotor.class, "backLeft");
         indexer = hwMap.get(Servo.class, "indexer");
+        defender = hwMap.get(Servo.class, "defender");
         intake = hwMap.get(DcMotorEx.class, "intake");
         flyWheel = hwMap.get(DcMotorEx.class, "flyWheel");
         flyWheel.setZeroPowerBehavior(BRAKE);
@@ -125,6 +122,11 @@ public class Hardware extends LimeLight {
     public void intakeOnKey(float gamepadControl)
     {
         intake.setVelocity(gamepadControl * 2800);
+    }
+
+    public void defendOnKey(boolean gamepadControl)
+    {
+        defender.setPosition(gamepadControl ? 0.95 : 0.6);
     }
 
     public void liftBalls(int gamepadControl) {
