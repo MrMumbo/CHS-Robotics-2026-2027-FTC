@@ -13,18 +13,16 @@ public class ButtonMappingB {
 
     public float intakeKey;
 
-    public int flipperKey;
+    public float indexKey;
 
-    public boolean toggleLLAuto;
 
     public String name;
 
-    public boolean switchAlliance;
     public void UpdateButtonMap(Gamepad controller, int driver)
     {
         if (driver == 0)
         {
-            name = "Barret";
+            name = "Daylan";
 
             axialMovementX = controller.left_stick_x;
 
@@ -32,19 +30,20 @@ public class ButtonMappingB {
 
             rotationalMovement = controller.right_stick_x;
 
-            shootKey = controller.right_bumper ? 1.0f : 0.0f;
+            shootKey = controller.right_bumper ? -1.0f : 0.0f;
 
-            intakeKey = controller.left_bumper ? 1.0f : 0.0f;
+            intakeKey = controller.left_bumper ? -1.0f : 0.0f;
 
-            flipperKey = controller.left_stick_button ? 0 : 1;
+            indexKey = controller.left_bumper ? 1F : 0F;
 
-            switchAlliance = controller.xWasPressed();
 
-            toggleLLAuto = controller.aWasPressed();
+//            switchAlliance = controller.xWasPressed();
+//
+//            toggleLLAuto = controller.aWasPressed();
         }
         if (driver == 1)
         {
-            name = "Manraj"; // hello :D - Dhar Mann
+            name = "Ethan"; // hello :D - Dhar Mann
 
             axialMovementX = controller.left_stick_x;
 
@@ -56,11 +55,11 @@ public class ButtonMappingB {
 
             intakeKey = controller.left_trigger;
 
-            flipperKey = controller.right_bumper ? 0 : 1;
+            indexKey = controller.left_bumper ? 1F : 0F;
 
-            switchAlliance = controller.xWasPressed();
-
-            toggleLLAuto = controller.aWasPressed();
+//            switchAlliance = controller.xWasPressed();
+//
+//            toggleLLAuto = controller.aWasPressed();
         }
     }
 }
