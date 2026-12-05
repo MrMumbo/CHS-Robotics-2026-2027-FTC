@@ -24,7 +24,7 @@ public class ButtonMappingB {
     {
         if (driver == 0)
         {
-            name = "Barret";
+            name = "Barett";
 
             axialMovementX = controller.left_stick_x;
 

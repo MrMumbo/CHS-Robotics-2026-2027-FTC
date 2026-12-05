@@ -33,8 +33,8 @@ public class Auto extends LinearOpMode {
             // Shoot and Park
             hw.autoShoot(800, telemetry);
             hw.driveTime(-1, 0.2F, 0, 0.8F);
-            hw.driveTime(-0.85F, 1, 0, 1.05F);
-            hw.driveTime(0, 0.6F, 0, 0.9F);
+            hw.driveTime(-0.50F, 1, 0, 1.05F);
+            hw.driveTime(0.0F, 0.6F, 0, 1.0F);
         }
 
         if (autonNumber == 2)
@@ -49,8 +49,6 @@ public class Auto extends LinearOpMode {
             hw.driveTime(0, 0.6f, 0.9F,1);
             hw.driveTime(-1, 0f, 0F,1.3F);
             hw.driveTime(0, -.7f, 0F,.7f);
-
-
-
-        }    }
+        }
+    }
 }

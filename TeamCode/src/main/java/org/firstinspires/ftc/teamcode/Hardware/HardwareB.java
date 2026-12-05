@@ -15,7 +15,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.Vision.LimeLight;
+import org.firstinspires.ftc.teamcode.Hardware.Vision.LimeLight;
 
 public class HardwareB extends LimeLight{
 

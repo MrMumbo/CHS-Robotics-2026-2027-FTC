@@ -23,11 +23,14 @@ public class ButtonMapping {
     public String name;
 
     public boolean switchAlliance;
+
+    public boolean toggleLockedIn;
+    public boolean toggleDefend;
     public void UpdateButtonMap(Gamepad controller, int driver)
     {
         if (driver == 0)
         {
-            name = "Barret";
+            name = "Barett";
 
             axialMovementX = controller.left_stick_x;
 
@@ -39,13 +42,15 @@ public class ButtonMapping {
 
             intakeKey = controller.left_bumper ? 1.0f : 0.0f;
 
-            defendKeySwitch = controller.bWasPressed();
-
             flipperKey = controller.left_stick_button ? 0 : 1;
 
             switchAlliance = controller.xWasPressed();
 
             toggleLLAuto = controller.aWasPressed();
+
+            toggleLockedIn = controller.yWasPressed();
+
+            toggleDefend = controller.bWasPressed();
         }
         if (driver == 1)
         {
@@ -61,13 +66,17 @@ public class ButtonMapping {
 
             intakeKey = controller.left_trigger;
 
-            defendKeySwitch = controller.bWasPressed();
+//            defendKeySwitch = controller.bWasPressed();
 
             flipperKey = controller.right_bumper ? 0 : 1;
 
             switchAlliance = controller.xWasPressed();
 
             toggleLLAuto = controller.aWasPressed();
+
+            toggleLockedIn = controller.yWasPressed();
+
+            toggleDefend = controller.bWasPressed();
         }
     }
 }

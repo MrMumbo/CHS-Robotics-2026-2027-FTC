@@ -10,13 +10,9 @@ public class Drive extends OpMode {
     Hardware hw = new Hardware();
     ButtonMapping controller = new ButtonMapping();
 
+
     int driver = 0;
     boolean currentTip = false;
-    boolean alliance = false;
-    // false = red
-    // true = blue
-
-    boolean defend = false;
     boolean llEnabled = false;
     public int primeTagID = 0;
     public float MAXVEL = 1080;
@@ -43,10 +39,6 @@ public class Drive extends OpMode {
             hw.limeLight.resetHiveHeights();
             hw.limeLight.resetPrimeID();
         }
-        else
-        {
-            hw.limeLight.updateAlliance(false);
-        }
 
         if (gamepad1.dpadRightWasPressed() && driver < 1)
         {
@@ -57,18 +49,13 @@ public class Drive extends OpMode {
             driver --;
         }
 
-        /* TODO:
-           Detect height of cetain tags and set current hive flip
-           Autocorrect Rotation and power
-         */
-
         if (llEnabled)
         {
             hw.limeLight.updateVision();
 
             if (primeTagID == 0 || !hw.limeLight.LLActive(primeTagID))
             {
-                primeTagID = hw.limeLight.grabTagValueAlliance(alliance, currentTip);
+                primeTagID = hw.limeLight.grabTagValueAlliance(hw.limeLight.alliance, currentTip);
                 MAXVEL = 1080;
             }
             else
@@ -83,6 +70,9 @@ public class Drive extends OpMode {
             MAXVEL = 1080;
         }
 
+        hw.toggleLock(controller.toggleLockedIn);
+        hw.toggleDefender(controller.toggleDefend);
+
         if (!llEnabled)
         {
             hw.drive(controller.axialMovementX, -controller.axialMovementY, controller.rotationalMovement);
@@ -94,12 +84,6 @@ public class Drive extends OpMode {
 
         hw.shootOnKey(controller.shootKey, MAXVEL);
         hw.intakeOnKey(controller.intakeKey);
-
-        if (controller.defendKeySwitch)
-        {
-            defend = !defend;
-        }
-        hw.defendOnKey(defend);
 
         hw.liftBalls(controller.flipperKey);
 
@@ -125,6 +109,7 @@ public class Drive extends OpMode {
         telemetry.addLine("");
         telemetry.addData("MAXVEL: ", MAXVEL);
         telemetry.addData("Motor Wheel Vel: ", hw.flyWheel.getVelocity());
+        hw.pinpointTelemetry(telemetry);
         telemetry.update();
     }
 

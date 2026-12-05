@@ -49,11 +49,7 @@ public class LimeLight {
     {
         if (gamepadControl)
         {
-            alliance = true;
-        }
-        else
-        {
-            alliance = false;
+            alliance = !alliance;
         }
     }
 
