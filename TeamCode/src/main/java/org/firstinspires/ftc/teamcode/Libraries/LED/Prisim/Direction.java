@@ -20,7 +20,7 @@
  *   SOFTWARE.
  */
 
-package org.firstinspires.ftc.teamcode.Hardware.LED.Prisim;
+package org.firstinspires.ftc.teamcode.Libraries.LED.Prisim;
 
 public enum Direction {
     Forward,

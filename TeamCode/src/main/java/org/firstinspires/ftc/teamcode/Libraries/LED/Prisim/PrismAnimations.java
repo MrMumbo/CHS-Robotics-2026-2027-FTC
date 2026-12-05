@@ -20,7 +20,7 @@
  *   SOFTWARE.
  */
 
-package org.firstinspires.ftc.teamcode.Hardware.LED.Prisim;
+package org.firstinspires.ftc.teamcode.Libraries.LED.Prisim;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -28,7 +28,7 @@ import java.util.concurrent.TimeUnit;
 
 import com.qualcomm.robotcore.hardware.I2cDeviceSynchSimple;
 import com.qualcomm.robotcore.util.TypeConversion;
-import org.firstinspires.ftc.teamcode.Hardware.LED.Prisim.GoBildaPrismDriver.LayerHeight;
+import org.firstinspires.ftc.teamcode.Libraries.LED.Prisim.GoBildaPrismDriver.LayerHeight;
 
 public class PrismAnimations {
     public enum AnimationType{

@@ -1,9 +1,11 @@
 package org.firstinspires.ftc.teamcode.Tests;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Tests.TestHw.GoBildaHw;
+@Disabled
 @TeleOp(name="GoBildaTest", group="Tests")
 
 public class GoBildaTest extends OpMode {

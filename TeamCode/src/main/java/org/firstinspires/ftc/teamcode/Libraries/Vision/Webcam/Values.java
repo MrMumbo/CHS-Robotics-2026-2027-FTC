@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Hardware.Vision.Webcam;
+package org.firstinspires.ftc.teamcode.Libraries.Vision.Webcam;
 
 public enum Values {
     TX(0),

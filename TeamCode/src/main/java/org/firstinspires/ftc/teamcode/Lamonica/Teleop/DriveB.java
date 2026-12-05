@@ -1,9 +1,10 @@
-package org.firstinspires.ftc.teamcode.Teleop;
+package org.firstinspires.ftc.teamcode.Lamonica.Teleop;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.Hardware.HardwareB;
+import org.firstinspires.ftc.teamcode.Lamonica.Hardware.HardwareB;
+import org.firstinspires.ftc.teamcode.Lamonica.Teleop.ButtonMapping.ButtonMappingB;
 
 @TeleOp(name = "DriveLogicB", group = "Teleop")
 public class DriveB extends OpMode {

@@ -1,10 +1,11 @@
 package org.firstinspires.ftc.teamcode.Tests;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 
 import org.firstinspires.ftc.teamcode.Tests.TestHw.TestBoardHw;
-
+@Disabled
 @TeleOp(name="Test Board", group="Tests")
 public class TestBoard extends OpMode {
     TestBoardHw hw = new TestBoardHw();
