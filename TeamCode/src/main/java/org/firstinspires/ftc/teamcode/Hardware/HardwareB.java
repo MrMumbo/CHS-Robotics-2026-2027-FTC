@@ -6,6 +6,7 @@ import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
 import static com.qualcomm.robotcore.hardware.DcMotorSimple.Direction.REVERSE;
 
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -26,18 +27,18 @@ public class HardwareB extends LimeLight{
     public DcMotor backLeft;
     public DcMotorEx intake;
     public DcMotorEx flyWheel;
-    public Servo indexer;
-    public LimeLight limeLight = new LimeLight();
+    public CRServo indexer;
+//    public LimeLight limeLight = new LimeLight();
     public IMU imu;
 
     public void declareHardware(HardwareMap hwMap) {
-        limeLight.initLL(hwMap);
+//        limeLight.initLL(hwMap);
 
         frontRight = hwMap.get(DcMotor.class, "frontRight");
         frontLeft = hwMap.get(DcMotor.class, "frontLeft");
         backRight = hwMap.get(DcMotor.class, "backRight");
         backLeft = hwMap.get(DcMotor.class, "backLeft");
-        indexer = hwMap.get(Servo.class, "indexer");
+        indexer = hwMap.get(CRServo.class, "indexer");
         intake = hwMap.get(DcMotorEx.class, "intake");
         flyWheel = hwMap.get(DcMotorEx.class, "flyWheel");
         flyWheel.setZeroPowerBehavior(BRAKE);
@@ -57,27 +58,10 @@ public class HardwareB extends LimeLight{
     public void drive(float x, float y, float r) {
         frontRight.setPower(-x + y - r);
         frontLeft.setPower(-x - y - r);
-        backRight.setPower(x + y - r);
-        backLeft.setPower(-x + y + r);
+        backRight.setPower(-x - y + r);
+        backLeft.setPower(x - y - r);
     }
 
-    public void driveLL(float x, float y, float r, int primeTagID) {
-        if (limeLight.LLActive() && limeLight.LLActive(primeTagID))
-        {
-            double tx = limeLight.getTagValues(primeTagID).getTx();
-            frontRight.setPower(-x + y - (tx / 40));
-            frontLeft.setPower(-x - y - (tx / 40));
-            backRight.setPower(x + y - (tx / 40));
-            backLeft.setPower(-x + y + (tx / 40));
-        }
-        else
-        {
-            frontRight.setPower(-x + y - r);
-            frontLeft.setPower(-x - y - r);
-            backRight.setPower(x + y - r);
-            backLeft.setPower(-x + y + r);
-        }
-    }
 
     public void shootOnKey(float gamepadControl, float MaxVel)
     {
@@ -94,16 +78,13 @@ public class HardwareB extends LimeLight{
     public void autoShoot(float desiredVelocity, Telemetry telemetry)
     {
         intake.setVelocity(2800);
-        indexer.setPosition(0.6);
         while ((Math.abs(flyWheel.getVelocity()) < desiredVelocity - 40) || (Math.abs(flyWheel.getVelocity()) > desiredVelocity + 40))
         {
             shootOnKey(1, desiredVelocity);
         }
-        indexer.setPosition(0.3);
         sleep(3000);
         flyWheel.setVelocity(0);
         intake.setVelocity(0);
-        indexer.setPosition(0.6);
     }
     public void autoIntakeStartStop(boolean startStop)
     {
@@ -121,16 +102,10 @@ public class HardwareB extends LimeLight{
     {
         intake.setVelocity(gamepadControl * 2800);
     }
-
-    public void liftBalls(int gamepadControl) {
-        if (gamepadControl == 0){
-            indexer.setPosition(0.3);
-        }
-        else {
-            indexer.setPosition(0.6);
-        }
+    public void indexOnkey(float gamepadControl)
+    {
+        indexer.setPower(gamepadControl);
     }
-
     public void driveTime(float x, float y, float r, float time) {
         Movetimer.reset();
         frontLeft.setZeroPowerBehavior(BRAKE);
