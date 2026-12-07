@@ -12,7 +12,7 @@ public class DriveB extends OpMode {
     private ButtonMappingB controller = new ButtonMappingB();
     int driver = 0;
 
-    float MAXVEL = 6000;
+    float MAXVEL = 1550;
 
     public void init() {
         hw.declareHardware(hardwareMap);

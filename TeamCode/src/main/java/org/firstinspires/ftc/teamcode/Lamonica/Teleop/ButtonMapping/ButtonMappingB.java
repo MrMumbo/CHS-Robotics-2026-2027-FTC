@@ -35,6 +35,10 @@ public class ButtonMappingB {
             shootKey = controller.right_bumper ? 1.0f : 0.0f;
 
             intakeKey = controller.left_bumper ? 1.0f : 0.0f;
+            if(controller.right_bumper)
+            {
+                intakeKey = controller.left_bumper ? -1.0f : 0.0f;
+            }
 
             indexKey = controller.left_bumper ? 1F : 0F;
 
@@ -56,6 +60,10 @@ public class ButtonMappingB {
             shootKey = controller.right_trigger;
 
             intakeKey = controller.left_trigger;
+            if(controller.right_bumper)
+            {
+                intakeKey = -controller.left_trigger;
+            }
 
             indexKey = controller.left_bumper ? 1F : 0F;
 

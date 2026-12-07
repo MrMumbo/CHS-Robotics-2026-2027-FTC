@@ -25,7 +25,7 @@ import org.firstinspires.ftc.teamcode.Libraries.Vision.LimeLight;
 public class Hardware {
 
     // Indexer servo positions (0.3 while the flipper key is held / feeding, 0.6 otherwise)
-    public static final double INDEXER_LIFT = 0.3;
+    public static final double INDEXER_LIFT = 0.4;
     public static final double INDEXER_REST = 0.6;
 
     // Defender: press B and it runs UP (negative power) for DEFENDER_MOVE_SECONDS, then stops

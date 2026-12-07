@@ -38,24 +38,19 @@ public class Auto extends LinearOpMode {
         if (autonNumber == 1)
         {
             // Shoot and Park
-            hw.autoShoot(this, 1080, 3);
-            hw.driveTime(this, -1, 0.2F, 0, 0.8F);
+            hw.toggleDefender(true);
+            hw.updateDefender();
+            hw.autoShoot(this, 1550, 3);
+            hw.driveTime(this, -0.7F, 0.2F, 0, 0.8F);
             hw.driveTime(this, -0.50F, 1, 0, 1.05F);
             hw.driveTime(this, 0.0F, 0.6F, 0, 1.0F);
+            hw.driveTime(this, -0.2F, 0.0F, 0.0F, 0.1F);
         }
 
-        if (autonNumber == 2)
+        if(autonNumber == 2)
         {
-            // Shoot, Intake, Shoot, and Park
-            hw.autoShoot(this, 1080, 3);
-            hw.autoIntakeStartStop(true);
-            hw.driveTime(this, -1, .0F, 0, 1.3F);
-            hw.autoIntakeStartStop(false);
-            hw.driveTime(this, 0, .2F, 0, 0.8F);
-            hw.driveTime(this, -0F, 1, 0, 1.05F);
-            hw.driveTime(this, 0, 0.6f, 0.9F, 1);
-            hw.driveTime(this, -1, 0f, 0F, 1.3F);
-            hw.driveTime(this, 0, -.7f, 0F, .7f);
+            hw.driveTime(this, 0.0F, 0.5F, 0.0F, 0.5F);
+            hw.driveTime(this, 0.6F, 0.0F, 0.0F, 0.65F);
         }
     }
 }
