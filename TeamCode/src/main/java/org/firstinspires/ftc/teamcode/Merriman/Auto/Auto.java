@@ -35,7 +35,7 @@ public class Auto extends LinearOpMode {
 
         if (isStopRequested()) return;
 
-        if (autonNumber == 1)
+        if (autonNumber == 1) // hive up
         {
             // Shoot and Park
             hw.toggleDefender(true);
