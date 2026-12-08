@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class GoBildaHw {
+
     public DcMotor flyWheel;
     public DcMotor intake;
 
@@ -16,7 +17,6 @@ public class GoBildaHw {
     {
         flyWheel.setPower(gamepad);
     }
-
     public void intake(float gamepad)
     {
         intake.setPower(gamepad);

@@ -11,7 +11,7 @@ public class DriveB extends OpMode {
     private ButtonMappingB controller = new ButtonMappingB();
     int driver = 0;
 
-    float MAXVEL = 6000;
+    float MAXVEL = 2000;
 
     public void init() {
         hw.declareHardware(hardwareMap);
@@ -28,6 +28,15 @@ public class DriveB extends OpMode {
         }
         if (gamepad1.dpadLeftWasPressed() && driver > 0) {
             driver--;
+        }
+
+        if (gamepad1.dpadUpWasPressed())
+        {
+            MAXVEL = MAXVEL + 10;
+        }
+        if (gamepad1.dpadDownWasPressed())
+        {
+            MAXVEL = MAXVEL - 10;
         }
         hw.shootOnKey(controller.shootKey, MAXVEL);
         hw.intakeOnKey(controller.intakeKey);

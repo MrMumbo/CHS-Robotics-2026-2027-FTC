@@ -100,7 +100,7 @@ public class HardwareB extends LimeLight{
 
     public void intakeOnKey(float gamepadControl)
     {
-        intake.setVelocity(gamepadControl * 2800);
+        intake.setVelocity(gamepadControl * 1800);
     }
     public void indexOnkey(float gamepadControl)
     {

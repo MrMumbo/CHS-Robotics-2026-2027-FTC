@@ -30,9 +30,14 @@ public class ButtonMappingB {
 
             rotationalMovement = controller.right_stick_x;
 
-            shootKey = controller.right_bumper ? -1.0f : 0.0f;
+            shootKey = -controller.right_trigger;
 
-            intakeKey = controller.left_bumper ? -1.0f : 0.0f;
+            intakeKey = -controller.left_trigger;
+
+            if (controller.right_bumper)
+            {
+                intakeKey = controller.left_trigger;
+            }
 
             indexKey = controller.left_bumper ? 1F : 0F;
 
@@ -51,11 +56,19 @@ public class ButtonMappingB {
 
             rotationalMovement = controller.right_stick_x;
 
-            shootKey = controller.right_trigger;
+            shootKey = -controller.right_trigger;
 
-            intakeKey = controller.left_trigger;
+            if (controller.x)
+            {
+                intakeKey = controller.left_trigger;
+            }
+            else
+            {
+                intakeKey = -controller.left_trigger;
+            }
 
-            indexKey = controller.left_bumper ? 1F : 0F;
+            indexKey = controller.left_bumper ?
+                    1F : 0F;
 
 //            switchAlliance = controller.xWasPressed();
 //
