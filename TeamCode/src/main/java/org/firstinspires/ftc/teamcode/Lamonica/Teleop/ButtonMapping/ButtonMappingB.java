@@ -1,9 +1,8 @@
-package org.firstinspires.ftc.teamcode.Teleop;
+package org.firstinspires.ftc.teamcode.Lamonica.Teleop.ButtonMapping;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
 
-
-public class ButtonMapping {
+public class ButtonMappingB {
     public float axialMovementX;
 
     public float axialMovementY;
@@ -14,9 +13,7 @@ public class ButtonMapping {
 
     public float intakeKey;
 
-    public boolean defendKeySwitch;
-
-    public int flipperKey;
+    public float indexKey;
 
     public boolean toggleLLAuto;
 
@@ -27,7 +24,7 @@ public class ButtonMapping {
     {
         if (driver == 0)
         {
-            name = "Barret";
+            name = "Daylan";
 
             axialMovementX = controller.left_stick_x;
 
@@ -38,18 +35,21 @@ public class ButtonMapping {
             shootKey = controller.right_bumper ? 1.0f : 0.0f;
 
             intakeKey = controller.left_bumper ? 1.0f : 0.0f;
+            if(controller.right_bumper)
+            {
+                intakeKey = controller.left_bumper ? -1.0f : 0.0f;
+            }
 
-            defendKeySwitch = controller.bWasPressed();
+            indexKey = controller.left_bumper ? 1F : 0F;
 
-            flipperKey = controller.left_stick_button ? 0 : 1;
 
-            switchAlliance = controller.xWasPressed();
-
-            toggleLLAuto = controller.aWasPressed();
+//            switchAlliance = controller.xWasPressed();
+//
+//            toggleLLAuto = controller.aWasPressed();
         }
         if (driver == 1)
         {
-            name = "Manraj";
+            name = "Ethan"; // hello :D - Dhar Mann
 
             axialMovementX = controller.left_stick_x;
 
@@ -60,14 +60,16 @@ public class ButtonMapping {
             shootKey = controller.right_trigger;
 
             intakeKey = controller.left_trigger;
+            if(controller.right_bumper)
+            {
+                intakeKey = -controller.left_trigger;
+            }
 
-            defendKeySwitch = controller.bWasPressed();
+            indexKey = controller.left_bumper ? 1F : 0F;
 
-            flipperKey = controller.right_bumper ? 0 : 1;
-
-            switchAlliance = controller.xWasPressed();
-
-            toggleLLAuto = controller.aWasPressed();
+//            switchAlliance = controller.xWasPressed();
+//
+//            toggleLLAuto = controller.aWasPressed();
         }
     }
 }

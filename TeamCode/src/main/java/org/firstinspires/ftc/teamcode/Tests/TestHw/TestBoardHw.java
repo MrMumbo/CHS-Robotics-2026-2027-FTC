@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.teamcode.Hardware.Vision.LimeLight;
+import org.firstinspires.ftc.teamcode.Libraries.Vision.LimeLight;
 
 public class TestBoardHw {
     public DcMotorEx motor;

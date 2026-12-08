@@ -1,25 +1,23 @@
-package org.firstinspires.ftc.teamcode.Teleop;
+package org.firstinspires.ftc.teamcode.Merriman.Teleop;
 
+import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.Hardware.Hardware;
+import org.firstinspires.ftc.teamcode.Merriman.Hardware.Hardware;
+import org.firstinspires.ftc.teamcode.Merriman.Teleop.ButtonMapping.ButtonMapping;
 
 @TeleOp(name="Drive Logic", group="Teleop")
 public class Drive extends OpMode {
     Hardware hw = new Hardware();
     ButtonMapping controller = new ButtonMapping();
 
-    int driver = 0;
-    boolean currentTip = false;
-    boolean alliance = false;
-    // false = red
-    // true = blue
+    static final float DEFAULT_VEL = 1080;
 
-    boolean defend = false;
+    int driver = 0;
     boolean llEnabled = false;
     public int primeTagID = 0;
-    public float MAXVEL = 1080;
+    public float MAXVEL = DEFAULT_VEL;
 
     @Override
     public void init() {
@@ -30,6 +28,7 @@ public class Drive extends OpMode {
 
     @Override
     public void loop() {
+        hw.updatePinpoint();
         controller.UpdateButtonMap(gamepad1, driver);
 
         if (controller.toggleLLAuto) {
@@ -43,10 +42,6 @@ public class Drive extends OpMode {
             hw.limeLight.resetHiveHeights();
             hw.limeLight.resetPrimeID();
         }
-        else
-        {
-            hw.limeLight.updateAlliance(false);
-        }
 
         if (gamepad1.dpadRightWasPressed() && driver < 1)
         {
@@ -57,31 +52,28 @@ public class Drive extends OpMode {
             driver --;
         }
 
-        /* TODO:
-           Detect height of cetain tags and set current hive flip
-           Autocorrect Rotation and power
-         */
-
         if (llEnabled)
         {
             hw.limeLight.updateVision();
 
-            if (primeTagID == 0 || !hw.limeLight.LLActive(primeTagID))
-            {
-                primeTagID = hw.limeLight.grabTagValueAlliance(alliance, currentTip);
-                MAXVEL = 1080;
-            }
-            else
-            {
-                MAXVEL = (float) hw.limeLight.updateVelocity();
-            }
+            // Re-checked every loop: picks the farthest visible tag on this alliance's hive,
+            // and keeps it until another tag is clearly farther. limeLight.primeID is the only
+            // copy of the prime tag, so a reset anywhere can't leave Drive holding a stale one.
+            hw.limeLight.grabTagValueAlliance(hw.limeLight.alliance, hw.limeLight.currentTip);
 
+            int id = hw.limeLight.primeID;
+            MAXVEL = (id == 0) ? DEFAULT_VEL : (float) hw.limeLight.updateVelocity(id);
         }
         else
         {
             hw.limeLight.resetPrimeID();
-            MAXVEL = 1080;
+            MAXVEL = DEFAULT_VEL;
         }
+        primeTagID = hw.limeLight.primeID;
+
+        hw.toggleLock(controller.toggleLockedIn);          // Y: position lock on/off
+        hw.toggleDefender(controller.toggleDefend);        // B: defender up/down
+        hw.updateDefender();
 
         if (!llEnabled)
         {
@@ -95,12 +87,6 @@ public class Drive extends OpMode {
         hw.shootOnKey(controller.shootKey, MAXVEL);
         hw.intakeOnKey(controller.intakeKey);
 
-        if (controller.defendKeySwitch)
-        {
-            defend = !defend;
-        }
-        hw.defendOnKey(defend);
-
         hw.liftBalls(controller.flipperKey);
 
         hw.limeLight.printAlliance(telemetry);
@@ -108,10 +94,11 @@ public class Drive extends OpMode {
         if (llEnabled)
         {
             telemetry.addData("PrimeLLTag = ", primeTagID);
-            if (hw.limeLight.LLActive(primeTagID))
+            LLResultTypes.FiducialResult prime = hw.limeLight.getTag(primeTagID);
+            if (prime != null)
             {
-                telemetry.addData("Current Prime Tx = ", hw.limeLight.getTagValues(primeTagID).getTx());
-                telemetry.addData("Current Prime Range = ", Math.abs(((hw.limeLight.getAprilTagPoseY(primeTagID) - 13) / (Math.tan(Math.toRadians(33 + hw.limeLight.getTagValues(primeTagID).getTy()))))));
+                telemetry.addData("Current Prime Tx = ", prime.getTargetXDegrees());
+                telemetry.addData("Current Prime Range = ", hw.limeLight.getRange(primeTagID));
             }
             hw.limeLight.printTagIds(telemetry);
             hw.limeLight.printStatus(telemetry);
@@ -125,9 +112,14 @@ public class Drive extends OpMode {
         telemetry.addLine("");
         telemetry.addData("MAXVEL: ", MAXVEL);
         telemetry.addData("Motor Wheel Vel: ", hw.flyWheel.getVelocity());
+        telemetry.addData("Defender: ", hw.isDefenderUp() ? "UP" : "DOWN");
+        telemetry.addData("Defender power: ", hw.defender.getPower());
+        telemetry.addData("Defender pos: ", hw.defender.getCurrentPosition());
+        hw.pinpointTelemetry(telemetry);
         telemetry.update();
     }
 
+    @Override
     public void stop()
     {
         hw.limeLight.stopCamera();

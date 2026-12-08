@@ -1,10 +1,11 @@
 package org.firstinspires.ftc.teamcode.Tests;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Tests.TestHw.RevTestHw;
-
+@Disabled
 @TeleOp(name="RevTestMotor", group="Tests")
 public class RevTest extends OpMode {
     RevTestHw hw = new RevTestHw();

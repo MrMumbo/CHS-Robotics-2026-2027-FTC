@@ -1,24 +1,22 @@
-package org.firstinspires.ftc.teamcode.Hardware;
+package org.firstinspires.ftc.teamcode.Lamonica.Hardware;
 
-import static android.os.SystemClock.sleep;
 import static com.qualcomm.robotcore.hardware.DcMotor.RunMode.RUN_USING_ENCODER;
 import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
 import static com.qualcomm.robotcore.hardware.DcMotorSimple.Direction.REVERSE;
 
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
-import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.Hardware.Vision.LimeLight;
 
-public class HardwareB extends LimeLight{
+// Robot B has no Limelight, so this no longer extends LimeLight
+public class HardwareB {
 
     ElapsedTime Movetimer = new ElapsedTime();
     public DcMotor frontRight;
@@ -28,12 +26,9 @@ public class HardwareB extends LimeLight{
     public DcMotorEx intake;
     public DcMotorEx flyWheel;
     public CRServo indexer;
-//    public LimeLight limeLight = new LimeLight();
     public IMU imu;
 
     public void declareHardware(HardwareMap hwMap) {
-//        limeLight.initLL(hwMap);
-
         frontRight = hwMap.get(DcMotor.class, "frontRight");
         frontLeft = hwMap.get(DcMotor.class, "frontLeft");
         backRight = hwMap.get(DcMotor.class, "backRight");
@@ -41,9 +36,19 @@ public class HardwareB extends LimeLight{
         indexer = hwMap.get(CRServo.class, "indexer");
         intake = hwMap.get(DcMotorEx.class, "intake");
         flyWheel = hwMap.get(DcMotorEx.class, "flyWheel");
+
+        flyWheel.setDirection(REVERSE);
+        intake.setDirection(REVERSE);
+
         flyWheel.setZeroPowerBehavior(BRAKE);
         flyWheel.setMode(RUN_USING_ENCODER);
         backRight.setDirection(REVERSE);
+
+        frontLeft.setZeroPowerBehavior(BRAKE);
+        frontRight.setZeroPowerBehavior(BRAKE);
+        backRight.setZeroPowerBehavior(BRAKE);
+        backLeft.setZeroPowerBehavior(BRAKE);
+
         imu = hwMap.get(IMU.class, "imu");
         RevHubOrientationOnRobot.LogoFacingDirection logoDirection =
                 RevHubOrientationOnRobot.LogoFacingDirection.UP;
@@ -55,73 +60,69 @@ public class HardwareB extends LimeLight{
         imu.initialize(new IMU.Parameters(orientationOnRobot));
     }
 
-    public void drive(float x, float y, float r) {
+    private void setDrivePowers(double x, double y, double r) {
         frontRight.setPower(-x + y - r);
         frontLeft.setPower(-x - y - r);
         backRight.setPower(-x - y + r);
         backLeft.setPower(x - y - r);
     }
 
-
-    public void shootOnKey(float gamepadControl, float MaxVel)
-    {
-        if (Math.abs(flyWheel.getVelocity()) > MaxVel)
-        {
-            flyWheel.setVelocity(0);
-        }
-        else
-        {
-            flyWheel.setVelocity(gamepadControl * MaxVel);
-        }
+    public void drive(float x, float y, float r) {
+        setDrivePowers(x, y, r);
     }
 
-    public void autoShoot(float desiredVelocity, Telemetry telemetry)
-    {
-        intake.setVelocity(2800);
-        while ((Math.abs(flyWheel.getVelocity()) < desiredVelocity - 40) || (Math.abs(flyWheel.getVelocity()) > desiredVelocity + 40))
-        {
-            shootOnKey(1, desiredVelocity);
+    public void spinFlywheel(double target) {
+        if (target <= 0) {
+            flyWheel.setVelocity(0);
+            return;
         }
-        sleep(3000);
+        if (Math.abs(flyWheel.getVelocity()) > target) flyWheel.setVelocity(0);
+        else flyWheel.setVelocity(target);
+    }
+
+    public void shootOnKey(float gamepadControl, float maxVel) {
+        spinFlywheel(gamepadControl * maxVel);
+    }
+
+    public void autoShoot(LinearOpMode opMode, double target, double feedSeconds) {
+        ElapsedTime t = new ElapsedTime();
+        intake.setVelocity(2800);
+
+        // spin up (3 s timeout so it can't hang)
+        while (opMode.opModeIsActive() && t.seconds() < 3
+                && Math.abs(Math.abs(flyWheel.getVelocity()) - target) > 40) {
+            spinFlywheel(target);
+        }
+
+        indexer.setPower(1);
+        t.reset();
+        while (opMode.opModeIsActive() && t.seconds() < feedSeconds) {
+            spinFlywheel(target);
+        }
+
         flyWheel.setVelocity(0);
         intake.setVelocity(0);
-    }
-    public void autoIntakeStartStop(boolean startStop)
-    {
-        if(startStop)
-        {
-            intake.setVelocity(2800);
-        }
-        else
-        {
-            intake.setVelocity(0);
-        }
+        indexer.setPower(0);
     }
 
-    public void intakeOnKey(float gamepadControl)
-    {
-        intake.setVelocity(gamepadControl * 1800);
+    public void autoIntakeStartStop(boolean startStop) {
+        intake.setVelocity(startStop ? 2800 : 0);
     }
-    public void indexOnkey(float gamepadControl)
-    {
+
+    public void intakeOnKey(float gamepadControl) {
+        intake.setVelocity(gamepadControl * 2800);
+    }
+
+    public void indexOnkey(float gamepadControl) {
         indexer.setPower(gamepadControl);
     }
-    public void driveTime(float x, float y, float r, float time) {
+
+    public void driveTime(LinearOpMode opMode, float x, float y, float r, float time) {
         Movetimer.reset();
-        frontLeft.setZeroPowerBehavior(BRAKE);
-        frontRight.setZeroPowerBehavior(BRAKE);
-        backRight.setZeroPowerBehavior(BRAKE);
-        backLeft.setZeroPowerBehavior(BRAKE);
-        while (Movetimer.seconds() < time) {
-            frontRight.setPower(-x + y - r);
-            frontLeft.setPower(-x - y - r);
-            backRight.setPower(x + y - r);
-            backLeft.setPower(-x + y + r);
+        while (opMode.opModeIsActive() && Movetimer.seconds() < time) {
+            setDrivePowers(x, y, r);
         }
-        frontRight.setPower(0);
-        frontLeft.setPower(0);
-        backRight.setPower(0);
-        backLeft.setPower(0);
+        setDrivePowers(0, 0, 0);
     }
 
     public void driveFieldRel(float x, float y, float r) {

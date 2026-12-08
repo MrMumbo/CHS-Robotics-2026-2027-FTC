@@ -1,11 +1,10 @@
-package org.firstinspires.ftc.teamcode.Hardware.LED;
+package org.firstinspires.ftc.teamcode.Libraries.LED;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.LED;
 
-import org.firstinspires.ftc.teamcode.Hardware.LED.Prisim.Color;
-import org.firstinspires.ftc.teamcode.Hardware.LED.Prisim.GoBildaPrismDriver;
-import org.firstinspires.ftc.teamcode.Hardware.LED.Prisim.PrismAnimations;
+import org.firstinspires.ftc.teamcode.Libraries.LED.Prisim.Color;
+import org.firstinspires.ftc.teamcode.Libraries.LED.Prisim.GoBildaPrismDriver;
+import org.firstinspires.ftc.teamcode.Libraries.LED.Prisim.PrismAnimations;
 
 public class PrisimLED {
     public GoBildaPrismDriver prism;
